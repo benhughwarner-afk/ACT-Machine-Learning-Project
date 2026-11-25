@@ -10,33 +10,26 @@ from PIL import Image
 # want a function that takes images and converts to 1d array
 
 def imagestoDF(images): # array of images, where each image is itself a 2d array of greyscale pixel vals
-    #convert each image to 1d array 
-    image_arrays = [img.flatten() for img in images]
+    # images should be from imagesAndLabels func
+    image_arrays = [img.flatten() for img in images] #convert each image to 1d array 
     df = pd.DataFrame(image_arrays)
-    return df # is DataFrame what I want for this?
-
-# want to read the images from the data folder, and return a list of images (2d arrays) and their labels (1d array)
-#def read_images_and_labels(data_folder):
-
-
-
-
-
-
-
+    return df #df is as good as any format for this methinks
 
 
 
 #want a function that returns an array of all the images in the data folder, and their labels (1d array)
 
 def imagesAndLabels(dataFolder):
-  images = []
+  images = []  #set up empty list for images(2d array) and labels
   labels = []
   for label in os.listdir(dataFolder):
     labelFolder = os.path.join(dataFolder,label)
-    for imageFile in os.path.join(labelFolder):
+    for imageFile in os.listdir(labelFolder): # for each label(folder, galaxy/star) and each image:
           imgPath = os.path.join(labelFolder,imageFile)
-          img = Image.open(imgPath).convert('L')
-          images.append(np.array(img))
+          img = Image.open(imgPath).convert('L') # convert to grayscale
+          images.append(np.array(img))# then convert to 2d array and append to list
           labels.append(label)
-  return images, labels
+  return images, labels 
+
+
+
